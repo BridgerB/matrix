@@ -1,3 +1,6 @@
 [submodule "upstream/strix"]
 	path = upstream/strix
 	url = git@github.com:BridgerB/strix.git
+[submodule "upstream/matrix-server-performance"]
+	path = upstream/matrix-server-performance
+	url = git@github.com:BridgerB/matrix-server-performance.git
