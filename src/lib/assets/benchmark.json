@@ -1,0 +1,32 @@
+{
+	"title": "Matrix Homeserver Showdown",
+	"subtitle": "Message-send throughput across nine homeserver configs in Docker (2 CPU / 4 GB), 10,000 messages, concurrency 10, fresh server + room per phase.",
+	"snapshot": "2026-06-11",
+	"note": "Single-run on one machine — directional, not lab-grade. strix is the local TypeScript homeserver.",
+	"langColors": {
+		"TypeScript": "#3aa0ff",
+		"Rust": "#ff8a5b",
+		"Go": "#22d3ee",
+		"Python": "#ffd14d"
+	},
+	"servers": [
+		{ "name": "strix (memory)", "lang": "TypeScript", "store": "memory", "seq": 1391, "conc": 3907, "p50": 0.64, "dur": "in-RAM" },
+		{ "name": "strix (SQLite)", "lang": "TypeScript", "store": "SQLite", "seq": 695, "conc": 2101, "p50": 0.94, "dur": "WAL" },
+		{ "name": "strix (MariaDB)", "lang": "TypeScript", "store": "MariaDB", "seq": 531, "conc": 2163, "p50": 1.78, "dur": "durable" },
+		{ "name": "strix (Postgres)", "lang": "TypeScript", "store": "Postgres", "seq": 443, "conc": 2015, "p50": 2.05, "dur": "durable" },
+		{ "name": "Conduit", "lang": "Rust", "store": "RocksDB", "seq": 504, "conc": 727, "p50": 1.87, "dur": "periodic" },
+		{ "name": "Continuwuity", "lang": "Rust", "store": "RocksDB", "seq": 471, "conc": 547, "p50": 2.01, "dur": "periodic" },
+		{ "name": "Tuwunel", "lang": "Rust", "store": "RocksDB", "seq": 404, "conc": 759, "p50": 2.24, "dur": "periodic" },
+		{ "name": "Dendrite", "lang": "Go", "store": "Postgres", "seq": 87, "conc": 95, "p50": 11.16, "dur": "durable" },
+		{ "name": "Synapse", "lang": "Python", "store": "Postgres", "seq": 52, "conc": 115, "p50": 18.52, "dur": "durable" }
+	],
+	"scaling": {
+		"label": "Sequential throughput as one room fills up",
+		"counts": [1000, 10000, 50000, 100000],
+		"series": [
+			{ "name": "strix SQLite (default)", "color": "#37d8a4", "data": [1005, 1015, 1044, 880] },
+			{ "name": "strix SQLite (FULL durable)", "color": "#5b8cff", "data": [224, 304, 323, 322] },
+			{ "name": "Conduit (Rust/RocksDB)", "color": "#ff5b6e", "data": [1018, 435, 97, null] }
+		]
+	}
+}

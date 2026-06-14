@@ -10,7 +10,7 @@
 			<h2>Compliance →</h2>
 			<p>Official spec test suite, test-by-test, per server.</p>
 		</a>
-		<a class="card" href="/performance">
+		<a class="card" href="/benchmark">
 			<span class="tag">Benchmarks</span>
 			<h2>Performance →</h2>
 			<p>Message throughput &amp; latency under load.</p>

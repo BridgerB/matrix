@@ -11,7 +11,7 @@
 			"!.svelte-kit",
 			"!build",
 			"!upstream",
-			"!performance",
+			"!benchmark",
 			"!**/data",
 			"!src/lib/assets",
 			"!package-lock.json"

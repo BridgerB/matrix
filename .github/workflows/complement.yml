@@ -1,0 +1,39 @@
+name: Complement (strix · sqlite)
+
+# Runs Matrix's official Complement suite against strix with the sqlite backend
+# (the strix Complement image hardcodes STORAGE=sqlite). Manual only — trigger
+# it from the Actions tab. GitHub runners are 2-core and noisy, so Complement
+# runs at modest parallelism here; treat a red run as "investigate".
+
+on:
+  workflow_dispatch:
+
+jobs:
+  complement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the strix + complement submodules only
+        run: git submodule update --init --depth 1 upstream/strix upstream/complement
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: upstream/complement/go.mod
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run Complement against strix (sqlite)
+        run: node test/complement/run.ts strix --timeout 60m
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: complement-strix
+          path: |
+            test/complement/data/*.json
+            test/complement/data/*.log

@@ -1,0 +1,49 @@
+name: Benchmark
+
+# Message-send throughput benchmark (benchmark/main.ts). Manual only — trigger
+# from the Actions tab. A shared GitHub runner is noisy, so treat results as a
+# smoke test, not lab-grade numbers. The reference servers pull images; strix
+# builds from the vendored upstream/strix submodule.
+
+on:
+  workflow_dispatch:
+    inputs:
+      servers:
+        description: "Servers (space-separated, or 'all' for strix-sqlite + the 5 reference servers)"
+        default: "strix-sqlite conduit tuwunel continuwuity dendrite synapse"
+      num_messages:
+        description: "Messages per test"
+        default: "500"
+      concurrency:
+        description: "Concurrent workers"
+        default: "10"
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the strix submodule (the strix backend builds from it)
+        run: git submodule update --init --depth 1 upstream/strix
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run benchmark
+        working-directory: benchmark
+        run: |
+          SERVERS="${{ inputs.servers }}"
+          if [ "$SERVERS" = "all" ]; then
+            SERVERS="strix-sqlite conduit tuwunel continuwuity dendrite synapse"
+          fi
+          node main.ts --num-messages ${{ inputs.num_messages }} --concurrency ${{ inputs.concurrency }} $SERVERS
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: benchmark/data/*.json

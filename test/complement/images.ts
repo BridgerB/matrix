@@ -4,8 +4,9 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const UP = path.join(ROOT, "upstream");
 const HERE = import.meta.dirname;
-// machine-specific, exactly like the perf harness's strix compose contexts
-const NODE_CHECKOUT = "/Users/bridger/Developer/matrix-server-node";
+// strix source: the vendored submodule by default (portable, works on CI);
+// set STRIX_CHECKOUT to point at a local dev checkout instead.
+const STRIX_CHECKOUT = process.env.STRIX_CHECKOUT ?? path.join(UP, "strix");
 
 export interface ComplianceServer {
 	name: string;
@@ -90,27 +91,11 @@ export const SERVERS: ComplianceServer[] = [
 	// --- quick: pull a published image ---
 	pullImage("synapse", "ghcr.io/element-hq/synapse/complement-synapse:latest"),
 
-	// --- build from the local strix dev checkout ---
+	// --- build strix from its vendored source (upstream/strix); image runs sqlite ---
 	buildImage("strix", {
 		image: "complement-strix",
-		context: NODE_CHECKOUT,
-		dockerfile: path.join(NODE_CHECKOUT, "Dockerfile.complement"),
-		preBuild() {
-			try {
-				const branch = execSync(
-					`git -C ${NODE_CHECKOUT} rev-parse --abbrev-ref HEAD`,
-				)
-					.toString()
-					.trim();
-				if (branch !== "complement-compliance") {
-					console.warn(
-						`WARN: strix is on '${branch}', expected 'complement-compliance' (the ~98%-passing branch).`,
-					);
-				}
-			} catch {
-				console.warn("WARN: could not determine strix branch.");
-			}
-		},
+		context: STRIX_CHECKOUT,
+		dockerfile: path.join(STRIX_CHECKOUT, "Dockerfile.complement"),
 	}),
 
 	// --- build (Go, moderate) ---
