@@ -1,0 +1,10407 @@
+{
+ "title": "Complement — test by test",
+ "generated": "from /tmp/matrix-compliance.html",
+ "servers": [
+  {
+   "name": "Synapse",
+   "pct": "73.2%",
+   "color": "#ffd14d"
+  },
+  {
+   "name": "node",
+   "pct": "97.6%",
+   "color": "#3aa0ff"
+  },
+  {
+   "name": "Dendrite",
+   "pct": "71.8%",
+   "color": "#22d3ee"
+  },
+  {
+   "name": "Conduit",
+   "pct": "44.5%",
+   "color": "#ff8a5b"
+  },
+  {
+   "name": "Continuwuity",
+   "pct": "43%",
+   "color": "#ff8a5b"
+  },
+  {
+   "name": "Tuwunel",
+   "pct": "60.4%",
+   "color": "#ff8a5b"
+  }
+ ],
+ "groups": [
+  {
+   "name": "TestACLsForEDUs",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestArchivedRoomsHistory",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "timeline_has_events",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "timeline_has_events/incremental_sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "timeline_has_events/initial_sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "timeline_is_empty",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "timeline_is_empty/incremental_sync",
+     "indent": 50,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "skip"
+     ]
+    },
+    {
+     "name": "timeline_is_empty/initial_sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestAsyncUpload",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Cannot_upload_to_a_media_ID_that_has_already_been_uploaded_to",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Create_media",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Download_media",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Download_media_over__matrix/client/v1/media/download",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Not_yet_uploaded",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Upload_media",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestBannedUserCannotSendJoin",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestCannotKickLeftUser",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestCannotKickNonPresentUser",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestCannotSendKnockViaSendKnockInMSC3787Room",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "event_with_mismatched_state_key",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "invite_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "join_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "leave_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "non-state_membership_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "regular_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestCannotSendNonJoinViaSendJoinV1",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "event_with_mismatched_state_key",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "invite_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "knock_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "leave_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "non-state_membership_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "regular_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestCannotSendNonJoinViaSendJoinV2",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "event_with_mismatched_state_key",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "invite_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "knock_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "leave_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "non-state_membership_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "regular_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestCannotSendNonKnockViaSendKnock",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "event_with_mismatched_state_key",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "invite_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "join_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "leave_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "non-state_membership_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "regular_event",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestCannotSendNonLeaveViaSendLeaveV1",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "event_with_mismatched_state_key",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "invite_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "join_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "knock_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "non-state_membership_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "regular_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestCannotSendNonLeaveViaSendLeaveV2",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "event_with_mismatched_state_key",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "invite_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "join_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "knock_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "non-state_membership_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "regular_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestChangePasswordPushers",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Pushers_created_with_a_different_access_token_are_deleted_on_password_change",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Pushers_created_with_the_same_access_token_are_not_deleted_on_password_change",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestClientSpacesSummary",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "max_depth",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "pagination",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "query_whole_graph",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "redact_link",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "suggested_only",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestClientSpacesSummaryJoinRules",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestComplementCanCreateValidV12Rooms",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestContent",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestCorruptedAuthChain",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestDelayedEvents",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "cannot_update_a_delayed_event_with_an_invalid_action",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "cannot_update_a_delayed_event_without_an_action",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "delayed_event_lookups_are_authenticated",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "delayed_events_are_empty_on_startup",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "delayed_message_events_are_sent_on_timeout",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "delayed_message_events_are_sent_on_timeout/cannot_get_delayed_events_of_another_user",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "delayed_message_events_are_sent_on_timeout/rerequesting_delayed_event_path_with_the_same_txnID_should_have_the_same_response",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "delayed_message_events_are_sent_on_timeout/rerequesting_delayed_event_path_with_the_same_txnID_should_have_the_same_response#01",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "delayed_message_events_are_sent_on_timeout/rerequesting_delayed_event_path_with_the_same_txnID_should_have_the_same_response#02",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "delayed_state_events_are_kept_on_server_restart",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "skip",
+      "skip"
+     ]
+    },
+    {
+     "name": "delayed_state_events_are_sent_on_timeout",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "delayed_state_events_can_be_cancelled",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "delayed_state_events_can_be_restarted",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "delayed_state_events_can_be_sent_on_request",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/cannot_cancel_a_delayed_event_without_a_matching_delay_ID",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/cannot_restart_a_delayed_event_without_a_matching_delay_ID",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/cannot_send_a_delayed_event_without_a_matching_delay_ID",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestDeletingDeviceRemovesDeviceLocalNotificationSettings",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Deleting_a_user's_device_should_delete_any_local_notification_settings_entries_from_their_account_data",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestDemotingUsersViaUsersDefault",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestDeviceListsUpdateOverFederation",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "good_connectivity",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "interrupted_connectivity",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "stopped_server",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestDeviceListsUpdateOverFederationOnRoomJoin",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestDeviceListUpdates",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "when_joining_a_room_with_a_local_user",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_joining_a_room_with_a_remote_user",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_leaving_a_room_with_a_local_user",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_leaving_a_room_with_a_remote_user",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_local_user_joins_a_room",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_local_user_leaves_a_room",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_local_user_rejoins_a_room",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_remote_user_joins_a_room",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_remote_user_leaves_a_room",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "when_remote_user_rejoins_a_room",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestDeviceManagement",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "DELETE_/device/{deviceId}",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "DELETE_/device/{deviceId}_requires_UI_auth_user_to_match_device_owner",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "GET_/device/{deviceId}",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "GET_/device/{deviceId}_gives_a_404_for_unknown_devices",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "GET_/devices",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "PUT_/device/{deviceId}_gives_a_404_for_unknown_devices",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "PUT_/device/{deviceId}_updates_device_fields",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestE2EKeyBackupReplaceRoomKeyRules",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/{isVerified:false_firstMessageIndex:10_forwardedCount:5}",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/{isVerified:true_firstMessageIndex:10_forwardedCount:5}",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestEventAuth",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "returns_auth_events_for_the_requested_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "returns_the_auth_chain_for_the_requested_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestEventRelationships",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFederatedClientSpaces",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFederatedEventRelationships",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFederationKeyUploadQuery",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Can_claim_remote_one_time_key_using_POST",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_query_remote_device_keys_using_POST",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestFederationRedactSendsWithoutEvent",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFederationRejectInvite",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFederationRoomsInvite",
+   "fail": true,
+   "status": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "none",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Invited_user_can_reject_invite_over_federation",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Invited_user_can_reject_invite_over_federation_for_empty_room",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Invited_user_can_reject_invite_over_federation_several_times",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Invited_user_has_'is_direct'_flag_in_prev_content_after_joining",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Inviter_user_can_rescind_invite_over_federation",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Non-invitee_user_cannot_rescind_invite_over_federation",
+     "indent": 50,
+     "status": [
+      "none",
+      "fail",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Remote_invited_user_can_join_the_room_when_homeserver_is_already_participating_in_the_room",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Remote_invited_user_can_reject_invite_when_homeserver_is_already_participating_in_the_room",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Remote_invited_user_can_see_room_metadata",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestFederationThumbnail",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFetchEventNonWorldReadable",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFetchHistoricalInvitedEventFromBeforeInvite",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFetchHistoricalJoinedEventDenied",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFetchMessagesFromNonExistentRoom",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFilter",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFilterMessagesByRelType",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestGetFilteredRoomMembers",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "membership/join",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "membership/leave",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "not_membership",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestGetMissingEventsGapFilling",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestGetRoomMembersAtPoint",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestInboundCanReturnMissingEvents",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Inbound_federation_can_return_missing_events_for_invited_visibility",
+     "indent": 34,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Inbound_federation_can_return_missing_events_for_joined_visibility",
+     "indent": 34,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Inbound_federation_can_return_missing_events_for_shared_visibility",
+     "indent": 34,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Inbound_federation_can_return_missing_events_for_world_readable_visibility",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestInboundFederationProfile",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Inbound_federation_can_query_profile_data",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Non-numeric_ports_in_server_names_are_rejected",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestInboundFederationRejectsEventsWithRejectedAuthEvents",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Outlier_should_be_rejected",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "sent_event_1_should_be_rejected",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "sent_event_2_should_be_rejected",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestInviteFiltering",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Can_allow_a_user_from_a_blocked_server",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_block_a_single_user",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_block_a_user_from_an_allowed_server",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_block_a_whole_server",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_glob_serveral_servers",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_glob_serveral_users",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_ignore_a_single_user",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_ignore_a_whole_server",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_invite_users_normally_without_any_rules",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Will_allow_users_when_a_user_appears_in_multiple_fields",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Will_ignore_null_fields",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestIsDirectFlagFederation",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestIsDirectFlagLocal",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestJoinFederatedRoomFailOver",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestJoinFederatedRoomFromApplicationServiceBridgeUser",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "join_remote_federated_room_as_application_service_user",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestJoinFederatedRoomWithUnverifiableEvents",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "/send_join_response_missing_signatures_shouldn't_block_room_join",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "/send_join_response_with_bad_signatures_shouldn't_block_room_join",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "/send_join_response_with_state_with_unverifiable_auth_events_shouldn't_block_room_join",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "/send_join_response_with_unobtainable_keys_shouldn't_block_room_join",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestJoinViaRoomIDAndServerName",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestJson",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Invalid_JSON_special_values",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Invalid_numerical_values",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestJumpToDateEndpoint",
+   "fail": true,
+   "status": [
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/federation",
+     "indent": 50,
+     "status": [
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/federation/can_paginate_backwards_after_getting_remote_event_from_timestamp_to_event_endpoint_(end)",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/federation/can_paginate_backwards_after_getting_remote_event_from_timestamp_to_event_endpoint_(start)",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/federation/looking_backwards,_should_be_able_to_find_event_that_was_sent_before_we_joined",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/federation/looking_forwards,_should_be_able_to_find_event_that_was_sent_before_we_joined",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/federation/when_looking_backwards_before_the_room_was_created,_should_be_able_to_find_event_that_was_imported",
+     "indent": 66,
+     "status": [
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/should_find_event_after_given_timestamp",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/should_find_event_before_given_timestamp",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/should_find_next_event_topologically_after_given_timestamp_when_all_message_timestamps_are_the_same",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/should_find_next_event_topologically_before_given_timestamp_when_all_message_timestamps_are_the_same",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/should_find_nothing_after_the_latest_timestamp",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/should_find_nothing_before_the_earliest_timestamp",
+     "indent": 50,
+     "status": [
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/should_not_be_able_to_query_a_private_room_you_are_not_a_member_of",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/should_not_be_able_to_query_a_public_room_you_are_not_a_member_of",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "none"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestKeyChangesLocal",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "New_login_should_create_a_device_lists.changed_entry",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestKeyClaimOrdering",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestKnocking",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "A_user_can_knock_on_a_room_without_a_reason",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_can_knock_on_a_room_without_a_reason#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_cannot_knock_on_a_room_they_are_already_in",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_cannot_knock_on_a_room_they_are_already_in#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_cannot_knock_on_a_room_they_are_already_invited_to",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_cannot_knock_on_a_room_they_are_already_invited_to#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_in_the_room_can_accept_a_knock",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_in_the_room_can_accept_a_knock#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_in_the_room_can_reject_a_knock",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_in_the_room_can_reject_a_knock#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_that_has_already_knocked_is_allowed_to_knock_again_on_the_same_room",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_that_has_already_knocked_is_allowed_to_knock_again_on_the_same_room#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_that_has_knocked_on_a_local_room_can_rescind_their_knock_and_then_knock_again",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_that_is_banned_from_a_room_cannot_knock_on_it",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_that_is_banned_from_a_room_cannot_knock_on_it#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Attempting_to_join_a_room_with_join_rule_'knock'_without_an_invite_should_fail",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Attempting_to_join_a_room_with_join_rule_'knock'_without_an_invite_should_fail#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Change_the_join_rule_of_a_room_from_'invite'_to_'knock'",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Change_the_join_rule_of_a_room_from_'invite'_to_'knock'#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Knocking_on_a_room_with_a_join_rule_other_than_'knock'_should_fail",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Knocking_on_a_room_with_a_join_rule_other_than_'knock'_should_fail#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Knocking_on_a_room_with_join_rule_'knock'_should_succeed",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Knocking_on_a_room_with_join_rule_'knock'_should_succeed#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Users_in_the_room_see_a_user's_membership_update_when_they_knock",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Users_in_the_room_see_a_user's_membership_update_when_they_knock#01",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestKnockingInMSC3787Room",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "A_user_can_knock_on_a_room_without_a_reason",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_can_knock_on_a_room_without_a_reason#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_cannot_knock_on_a_room_they_are_already_in",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_cannot_knock_on_a_room_they_are_already_in#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_cannot_knock_on_a_room_they_are_already_invited_to",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_cannot_knock_on_a_room_they_are_already_invited_to#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_in_the_room_can_accept_a_knock",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_in_the_room_can_accept_a_knock#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_in_the_room_can_reject_a_knock",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_in_the_room_can_reject_a_knock#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_that_has_already_knocked_is_allowed_to_knock_again_on_the_same_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_that_has_already_knocked_is_allowed_to_knock_again_on_the_same_room#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_that_has_knocked_on_a_local_room_can_rescind_their_knock_and_then_knock_again",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "A_user_that_is_banned_from_a_room_cannot_knock_on_it",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "A_user_that_is_banned_from_a_room_cannot_knock_on_it#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Attempting_to_join_a_room_with_join_rule_'knock'_without_an_invite_should_fail",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Attempting_to_join_a_room_with_join_rule_'knock'_without_an_invite_should_fail#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Change_the_join_rule_of_a_room_from_'invite'_to_'knock'",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Change_the_join_rule_of_a_room_from_'invite'_to_'knock'#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Knocking_on_a_room_with_a_join_rule_other_than_'knock'_should_fail",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Knocking_on_a_room_with_a_join_rule_other_than_'knock'_should_fail#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Knocking_on_a_room_with_join_rule_'knock'_should_succeed",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Knocking_on_a_room_with_join_rule_'knock'_should_succeed#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Users_in_the_room_see_a_user's_membership_update_when_they_knock",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Users_in_the_room_see_a_user's_membership_update_when_they_knock#01",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestKnockRestrictedRoomsLocalJoinNoCreatorsUsesPowerLevelsV12",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestKnockRoomsInPublicRoomsDirectory",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestKnockRoomsInPublicRoomsDirectoryInMSC3787Room",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestLeaveEventVisibility",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestLeftRoomFixture",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Can_get_'m.room.name'_state_for_a_departed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_get_rooms/{roomId}/members_for_a_departed_room",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_get_rooms/{roomId}/messages_for_a_departed_room",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Can_get_rooms/{roomId}/state_for_a_departed_room",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Getting_messages_going_forward_is_limited_for_a_departed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestLocalPngThumbnail",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "test_/_matrix/client/v1/media_endpoint",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "test_/_matrix/media/v3_endpoint",
+     "indent": 82,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestLogin",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/GET_/login_yields_a_set_of_flows",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Login_with_uppercase_username_works_and_GET_/whoami_afterwards_also",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/login_as_non-existing_user_is_rejected",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/POST_/login_can_log_in_as_a_user_with_just_the_local_part_of_the_id",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/POST_/login_can_login_as_user",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/POST_/login_returns_the_same_device_id_as_that_in_the_request",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/POST_/login_wrong_password_is_rejected",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestLogout",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Can_logout_all_devices",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Can_logout_current_device",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Request_to_logout_with_invalid_an_access_token_is_rejected",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Request_to_logout_without_an_access_token_is_rejected",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMediaFilenames",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_download_file_'ascii'",
+     "indent": 66,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_download_file_'ascii'_over_/_matrix/client/v1/media/download",
+     "indent": 146,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_download_file_'name;with;semicolons'",
+     "indent": 66,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_download_file_'name;with;semicolons'_over_/_matrix/client/v1/media/download",
+     "indent": 146,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_download_file_'name_with_spaces'",
+     "indent": 66,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_download_file_'name_with_spaces'_over_/_matrix/client/v1/media/download",
+     "indent": 146,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_download_specifying_a_different_ASCII_file_name",
+     "indent": 66,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_download_specifying_a_different_ASCII_file_name_over__matrix/client/v1/media/download",
+     "indent": 130,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/ASCII/Can_upload_with_ASCII_file_name",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Can_download_specifying_a_different_Unicode_file_name",
+     "indent": 66,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Can_download_specifying_a_different_Unicode_file_name_over__matrix/client/v1/media/download",
+     "indent": 130,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Can_download_with_Unicode_file_name_locally",
+     "indent": 66,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Can_download_with_Unicode_file_name_locally_over__matrix/client/v1/media/download",
+     "indent": 130,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Can_download_with_Unicode_file_name_over_federation",
+     "indent": 66,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Can_download_with_Unicode_file_name_over_federation_via__matrix/client/v1/media/download",
+     "indent": 130,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Can_upload_with_Unicode_file_name",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Will_serve_safe_media_types_as_inline",
+     "indent": 66,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Will_serve_safe_media_types_as_inline_via__matrix/client/v1/media/download",
+     "indent": 130,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Will_serve_safe_media_types_with_parameters_as_inline",
+     "indent": 66,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Will_serve_safe_media_types_with_parameters_as_inline_via__matrix/client/v1/media/download",
+     "indent": 130,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Will_serve_unsafe_media_types_as_attachments",
+     "indent": 66,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Unicode/Will_serve_unsafe_media_types_as_attachments_via__matrix/client/v1/media/download",
+     "indent": 130,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMediaWithoutFileName",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Can_download_without_a_file_name_locally",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Can_download_without_a_file_name_over_federation",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Can_upload_without_a_file_name",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMembershipOnEvents",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMembersLocal",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Existing_members_see_new_members'_join_events",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Existing_members_see_new_members'_presence_(in_incremental_sync)",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Existing_members_see_new_members'_presence_(in_initial_sync)",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/New_room_members_see_their_own_join_event",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMessagesOverFederation",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Visible_shared_history_after_joining_new_room_(backfill)",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Visible_shared_history_after_joining_new_room_(backfill)/`messagesRequestLimit`_is_greater_than_the_number_of_messages_backfilled_(in_Synapse,_100)",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Visible_shared_history_after_joining_new_room_(backfill)/`messagesRequestLimit`_is_lower_than_the_number_of_messages_backfilled_(assumed)",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Visible_shared_history_after_re-joining_room_(backfill)",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Visible_shared_history_after_re-joining_room_(backfill)/`messagesRequestLimit`_is_lower_than_the_number_of_messages_backfilled_(assumed)",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMSC3757OwnedState",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_can_set_state_with_a_non-member_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_can_set_state_with_another_suffixed_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_can_set_state_with_another_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_cannot_set_state_with_improperly_suffixed_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_cannot_set_state_with_malformed_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/user_can_set_state_with_their_own_suffixed_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/user_cannot_set_state_with_another_suffixed_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/user_cannot_set_state_with_another_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/user_cannot_set_state_with_misplaced_user_ID_in_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "parallel/user_cannot_set_state_with_unseparated_suffix_in_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "none",
+      "none",
+      "none",
+      "none"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMSC3967",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4289PrivilegedRoomCreators",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "PL_event_is_missing_creator_in_users_map",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "admin_with_&gt;PL100_cannot_kick_creator",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "admin_with_&gt;PL100_sorts_after_the_room_creator_for_state_resolution",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "creator_can_kick_admin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "creator_can_kick_admin_above_PL100",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "creator_can_kick_admin_at_JSON_max_value",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "creator_cannot_set_self_in_PL_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "m.room.tombstone_needs_PL150_in_the_PL_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "power_level_cannot_be_set_beyond_max_canonical_JSON_int",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "power_level_content_override_can_be_set",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "power_level_content_override_cannot_set_the_room_creator",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMSC4289PrivilegedRoomCreators_Additional",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4289PrivilegedRoomCreators_AdditionalCreatorsAndInvited",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4289PrivilegedRoomCreators_AdditionalValidation",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "additional_creators_are_valid",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "additional_creators_elements_aren't_strings",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "additional_creators_elements_aren't_user_ID_strings",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "additional_creators_elements_aren't_valid_user_ID_strings_(domain)",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "additional_creators_isn't_an_array",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMSC4289PrivilegedRoomCreators_InvitedAreCreators",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4289PrivilegedRoomCreators_Upgrades",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4291RoomIDAsHashOfCreateEvent_AuthEventsOmitsCreateEvent",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4291RoomIDAsHashOfCreateEvent_CannotSendCreateEvent",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4291RoomIDAsHashOfCreateEvent_UpgradedRooms",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4297StateResolutionV2_1_includes_conflicted_subgraph",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4297StateResolutionV2_1_starts_from_empty_set",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4308ThreadSubscriptionsSlidingSync",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Receives_thread_subscriptions_over_incremental_sliding_sync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Receives_thread_subscriptions_over_initial_sliding_sync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMSC4311FullCreateEventOnStrippedState",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestNetworkPartitionOrdering",
+   "fail": true,
+   "status": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestNotPresentUserCannotBanOthers",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestOlderLeftRoomsNotInLeaveSection",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestOutboundFederationEventSizeGetMissingEvents",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestOutboundFederationIgnoresMissingEventWithBadJSONForRoomVersion6",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestOutboundFederationProfile",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Outbound_federation_can_query_profile_data",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestOutboundFederationSend",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestPartialStateJoin",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "none",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "CanFastJoinDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanLazyLoadingSyncDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceiveDeviceListUpdateDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceiveEventsDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceiveEventsWithHalfMissingGrandparentsDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceiveEventsWithHalfMissingParentsDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceiveEventsWithMissingParentsDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceivePresenceDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "none",
+      "skip"
+     ]
+    },
+    {
+     "name": "CanReceiveReceiptDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceiveSigningKeyUpdateDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceiveToDeviceDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanReceiveTypingDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "CanSendEventsDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_change_display_name_during_partial_state_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Device_list_tracking",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_no_longer_tracked_for_user_incorrectly_believed_to_be_in_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_no_longer_tracked_when_failing_to_complete_partial_state_join",
+     "indent": 50,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "none",
+      "skip"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_no_longer_tracked_when_leaving_partial_state_room",
+     "indent": 50,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "none",
+      "skip"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_no_longer_tracked_when_new_member_leaves_partial_state_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_tracked_for_new_members_in_partial_state_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_tracking_for_pre-existing_members_in_partial_state_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_tracking_for_user_incorrectly_believed_to_be_in_room_when_they_join_another_shared_room_before_partial_state_join_completes",
+     "indent": 50,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "none",
+      "skip"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_tracking_for_user_incorrectly_believed_to_be_in_room_when_they_rejoin_after_partial_state_join_completes",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_tracking_for_user_incorrectly_believed_to_be_in_room_when_they_rejoin_before_partial_state_join_completes",
+     "indent": 50,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "none",
+      "skip"
+     ]
+    },
+    {
+     "name": "Device_list_tracking/Device_list_tracking_when_pre-existing_members_in_partial_state_room_join_another_shared_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "EagerIncrementalSyncDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "EagerInitialSyncDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "EagerLongPollingSyncWokenWhenResyncCompletes",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "GappySyncAfterPartialStateSynced",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Lazy-loading_gappy_sync_includes_remote_memberships_during_partial_state_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Lazy-loading_incremental_sync_includes_remote_memberships_during_partial_state_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Lazy-loading_initial_sync_includes_remote_memberships_during_partial_state_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Leave_during_resync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Leave_during_resync/can_be_triggered_by_remote_ban",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Leave_during_resync/can_be_triggered_by_remote_kick",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Leave_during_resync/does_not_wait_for_resync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Leave_during_resync/is_seen_after_the_resync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Leave_during_resync/succeeds,_then_another_user_can_join_without_resync_completing",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Leave_during_resync/succeeds,_then_rejoin_succeeds_without_resync_completing",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Leave_during_resync/works_after_a_second_partial_join",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "MembersRequestBlocksDuringPartialStateJoin",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Outgoing_device_list_updates",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Outgoing_device_list_updates/Device_list_updates_no_longer_reach_departed_servers_after_partial_state_join_completes",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Outgoing_device_list_updates/Device_list_updates_reach_all_servers_in_partial_state_rooms",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Outgoing_device_list_updates/Device_list_updates_reach_incorrectly_absent_servers_once_partial_state_join_completes",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Outgoing_device_list_updates/Device_list_updates_reach_incorrectly_absent_servers_once_partial_state_join_completes_even_though_remote_server_left_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Outgoing_device_list_updates/Device_list_updates_reach_incorrectly_kicked_servers_once_partial_state_join_completes",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Outgoing_device_list_updates/Device_list_updates_reach_incorrectly_kicked_servers_once_partial_state_join_completes_even_though_remote_server_left_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Outgoing_device_list_updates/Device_list_updates_reach_newly_joined_servers_in_partial_state_rooms",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "PartialStateJoinContinuesAfterRestart",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "PartialStateJoinSyncsUsingOtherHomeservers",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Purge_during_resync",
+     "indent": 34,
+     "status": [
+      "skip",
+      "skip",
+      "skip",
+      "skip",
+      "none",
+      "skip"
+     ]
+    },
+    {
+     "name": "Rejected_events_remain_rejected_after_resync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Rejects_make_join_during_partial_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Rejects_make_knock_during_partial_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Rejects_send_join_during_partial_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Rejects_send_knock_during_partial_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Resync_completes_even_when_events_arrive_before_their_prev_events",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Room_aliases_can_be_added_and_deleted_during_a_resync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Room_aliases_can_be_added_and_queried_during_a_resync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Room_stats_are_correctly_updated_once_state_re-sync_completes",
+     "indent": 34,
+     "status": [
+      "pass",
+      "skip",
+      "fail",
+      "skip",
+      "none",
+      "skip"
+     ]
+    },
+    {
+     "name": "State_accepted_incorrectly",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "State_rejected_incorrectly",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "User_directory_is_correctly_updated_once_state_re-sync_completes",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "joined_members_blocks_during_partial_state_join",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestPollsLocalPushRules",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Polls_push_rules_are_correctly_presented_to_the_client",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestPowerLevels",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "GET_/rooms/:room_id/state/m.room.power_levels_can_fetch_levels",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "PUT_/rooms/:room_id/state/m.room.power_levels_can_set_levels",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "PUT_power_levels_should_not_explode_if_the_old_power_levels_were_empty",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestPresence",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "GET_/presence/:user_id/status_fetches_initial_status",
+     "indent": 82,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "PUT_/presence/:user_id/status_updates_my_presence",
+     "indent": 82,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Presence_can_be_set_from_sync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Presence_changes_are_reported_to_local_room_members",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Presence_changes_to_UNAVAILABLE_are_reported_to_local_room_members",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestPresenceSyncDifferentRooms",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestProfileDisplayName",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "GET_/profile/:user_id/displayname_publicly_accessible",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "PUT_/profile/:user_id/displayname_sets_my_name",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestPushRuleRoomUpgrade",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "fail",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/joining_a_remote_manually_upgraded_room_carries_over_existing_push_rules",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/joining_a_remote_upgraded_room_carries_over_existing_push_rules",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/manually_upgrading_a_room_carries_over_existing_push_rules_for_local_users",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/upgrading_a_room_carries_over_existing_push_rules_for_local_users",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestPushSync",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Adding_a_push_rule_wakes_up_an_incremental_/sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Disabling_a_push_rule_wakes_up_an_incremental_/sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Enabling_a_push_rule_wakes_up_an_incremental_/sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Push_rules_come_down_in_an_initial_/sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Setting_actions_for_a_push_rule_wakes_up_an_incremental_/sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRedact",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Event_content_is_redacted",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRegistration",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/GET_/register/available_returns_M_INVALID_USERNAME_for_invalid_user_name",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/GET_/register/available_returns_M_USER_IN_USE_for_registered_user_name",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/GET_/register/available_returns_available_for_unregistered_user_name",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/_synapse/admin/v1/register_admin_with_shared_secret",
+     "indent": 114,
+     "status": [
+      "none",
+      "skip",
+      "pass",
+      "skip",
+      "skip",
+      "skip"
+     ]
+    },
+    {
+     "name": "parallel/POST_/_synapse/admin/v1/register_with_shared_secret",
+     "indent": 114,
+     "status": [
+      "none",
+      "skip",
+      "pass",
+      "skip",
+      "skip",
+      "skip"
+     ]
+    },
+    {
+     "name": "parallel/POST_/_synapse/admin/v1/register_with_shared_secret_disallows_symbols",
+     "indent": 114,
+     "status": [
+      "none",
+      "skip",
+      "pass",
+      "skip",
+      "skip",
+      "skip"
+     ]
+    },
+    {
+     "name": "parallel/POST_/_synapse/admin/v1/register_with_shared_secret_downcases_capitals",
+     "indent": 114,
+     "status": [
+      "none",
+      "skip",
+      "pass",
+      "skip",
+      "skip",
+      "skip"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_allows_registration_of_usernames_with_",
+     "indent": 66,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_allows_registration_of_usernames_with_/-",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_allows_registration_of_usernames_with_/.",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_allows_registration_of_usernames_with_//",
+     "indent": 98,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_allows_registration_of_usernames_with_/3",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_allows_registration_of_usernames_with_/=",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_allows_registration_of_usernames_with_/_",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_allows_registration_of_usernames_with_/q",
+     "indent": 82,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_can_create_a_user",
+     "indent": 66,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_downcases_capitals_in_usernames",
+     "indent": 66,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_rejects_if_user_already_exists",
+     "indent": 66,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_rejects_usernames_with_special_characters",
+     "indent": 66,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_/register_returns_the_same_device_id_as_that_in_the_request",
+     "indent": 66,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/POST_{}_returns_a_set_of_flows",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Registration_accepts_non-ascii_passwords",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRelationsPagination",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRelationsPaginationSync",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRemoteAliasRequestsUnderstandUnicode",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRemotePngThumbnail",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "test_/_matrix/client/v1/media_endpoint",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "test_/_matrix/media/v3_endpoint",
+     "indent": 82,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRemotePresence",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Presence_changes_are_also_reported_to_remote_room_members",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Presence_changes_to_UNAVAILABLE_are_reported_to_remote_room_members",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRemoteTyping",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRemovingAccountData",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Deleting_a_user's_account_data_via_DELETE_works",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Deleting_a_user's_account_data_via_PUT_works",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Deleting_a_user's_room_account_data_via_PUT_works",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Deleting_a_user's_room_data_via_DELETE_works",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRequestEncodingFails",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "POST_rejects_invalid_utf-8_in_JSON",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRestrictedRoomsLocalJoin",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Join_should_fail_initially",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_fail_when_left_allowed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_fail_with_mangled_join_rules",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_succeed_when_invited",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_succeed_when_joined_to_allowed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRestrictedRoomsLocalJoinInMSC3787Room",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Join_should_fail_initially",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_fail_when_left_allowed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_fail_with_mangled_join_rules",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_succeed_when_invited",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_succeed_when_joined_to_allowed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRestrictedRoomsLocalJoinNoCreatorsUsesPowerLevelsV11",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRestrictedRoomsLocalJoinNoCreatorsUsesPowerLevelsV12",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRestrictedRoomsRemoteJoin",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Join_should_fail_initially",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_fail_when_left_allowed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_fail_with_mangled_join_rules",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_succeed_when_invited",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_succeed_when_joined_to_allowed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRestrictedRoomsRemoteJoinFailOver",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRestrictedRoomsRemoteJoinFailOverInMSC3787Room",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRestrictedRoomsRemoteJoinInMSC3787Room",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Join_should_fail_initially",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_fail_when_left_allowed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_fail_with_mangled_join_rules",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_succeed_when_invited",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Join_should_succeed_when_joined_to_allowed_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRestrictedRoomsRemoteJoinLocalUser",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRestrictedRoomsRemoteJoinLocalUserInMSC3787Room",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRestrictedRoomsSpacesSummaryLocal",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRoomCanonicalAlias",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_accepts_present_aliases",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_accepts_present_alt_aliases",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_rejects_alias_pointing_to_different_local_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_rejects_alt_alias_pointing_to_different_local_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_rejects_invalid_aliases",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_rejects_invalid_aliases#01",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_rejects_missing_aliases",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_rejects_missing_aliases#01",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/m.room.canonical_alias_setting_rejects_deleted_aliases",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomCreate",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Can_/sync_newly_created_room",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_creates_a_room_with_the_given_version",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_ignores_attempts_to_set_the_room_version_via_creation_content",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_makes_a_private_room",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_makes_a_private_room_with_invites",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_makes_a_public_room",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_makes_a_room_with_a_name",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_makes_a_room_with_a_topic",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_makes_a_room_with_a_topic_and_writes_rich_topic_representation",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_makes_a_room_with_a_topic_via_initial_state",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_makes_a_room_with_a_topic_via_initial_state_overwritten_by_topic",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_rejects_attempts_to_create_rooms_with_numeric_versions",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/createRoom_rejects_attempts_to_create_rooms_with_unknown_versions",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Rooms_can_be_created_with_an_initial_invite_list_(SYN-205)",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomCreationReportsEventsToMyself",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Joining_room_twice_is_idempotent",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Room_creation_reports_m.room.create_to_myself",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Room_creation_reports_m.room.member_to_myself",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Setting_room_topic_reports_m.room.topic_to_myself",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Setting_state_twice_is_idempotent",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomDeleteAlias",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Alias_creators_can_delete_alias_with_no_ops",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Alias_creators_can_delete_canonical_alias_with_no_ops",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Can_delete_canonical_alias",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Deleting_a_non-existent_alias_should_return_a_404",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Regular_users_can_add_and_delete_aliases_in_the_default_room_configuration",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Regular_users_can_add_and_delete_aliases_when_m.room.aliases_is_restricted",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Users_can't_delete_other's_aliases",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Users_with_sufficient_power-level_can_delete_other's_aliases",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomForget",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Can't_forget_room_you're_still_in",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Can_forget_room_we_weren't_an_actual_member",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Can_forget_room_you've_been_kicked_from",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Can_re-join_room_if_re-invited",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Forgetting_room_does_not_show_up_in_v2_initial_/sync",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Forgotten_room_messages_cannot_be_paginated",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Leave_for_forgotten_room_shows_up_in_v2_incremental_/sync",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomImageRoundtrip",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRoomMembers",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/join/:room_alias_can_join_a_room",
+     "indent": 82,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/join/:room_alias_can_join_a_room_with_custom_content",
+     "indent": 82,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/join/:room_id_can_join_a_room",
+     "indent": 82,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/join/:room_id_can_join_a_room_with_custom_content",
+     "indent": 82,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/rooms/:room_id/ban_can_ban_a_user",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/rooms/:room_id/invite_can_send_an_invite",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/rooms/:room_id/join_can_join_a_room",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/rooms/:room_id/leave_can_leave_a_room",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Test_that_we_can_be_reinvited_to_a_room_we_created",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomMessagesLazyLoading",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRoomsInvite",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Can_invite_users_to_invite-only_rooms",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Invited_user_can_reject_invite",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Invited_user_can_reject_invite_for_empty_room",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Invited_user_can_see_room_metadata",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Test_that_we_can_be_reinvited_to_a_room_we_created",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Uninvited_users_cannot_join_the_room",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Users_cannot_invite_a_user_that_is_already_in_the_room",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Users_cannot_invite_themselves_to_a_room",
+     "indent": 50,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomSpecificUsernameAtJoin",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Bob_can_find_Alice_by_mxid",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Bob_can_find_Alice_by_profile_display_name",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Eve_can_find_Alice_by_mxid",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Eve_can_find_Alice_by_profile_display_name",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Eve_cannot_find_Alice_by_room-specific_name_that_Eve_is_not_privy_to",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomSpecificUsernameChange",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Bob_can_find_Alice_by_mxid",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Bob_can_find_Alice_by_profile_display_name",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Eve_can_find_Alice_by_mxid",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Eve_can_find_Alice_by_profile_display_name",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Eve_cannot_find_Alice_by_room-specific_name_that_Eve_is_not_privy_to",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomState",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/directory/room/:room_alias_yields_room_ID",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/joined_rooms_lists_newly-created_room",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/publicRooms_lists_newly-created_room",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/joined_members_fetches_my_membership",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/joined_members_is_forbidden_after_leaving_room",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/state/m.room.member/:user_id?format=event_fetches_my_membership_event",
+     "indent": 130,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/state/m.room.member/:user_id_fetches_my_membership",
+     "indent": 130,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/state/m.room.name_gets_name",
+     "indent": 114,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/state/m.room.power_levels_fetches_powerlevels",
+     "indent": 114,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/state/m.room.topic_gets_topic",
+     "indent": 114,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/state_fetches_entire_room_state",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/POST_/rooms/:room_id/state/m.room.name_sets_name",
+     "indent": 114,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/PUT_/createRoom_with_creation_content",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/PUT_/rooms/:room_id/state/m.room.topic_sets_topic",
+     "indent": 114,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomSummary",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestSearch",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Can_back-paginate_search_results",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Can_get_context_around_search_results",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Can_search_for_an_event_by_body",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Search_results_with_rank_ordering_do_not_include_redacted_events",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Search_results_with_recent_ordering_do_not_include_redacted_events",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Search_works_across_an_upgraded_room_and_its_predecessor",
+     "indent": 50,
+     "status": [
+      "fail",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestSendAndFetchMessage",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestSendJoinPartialStateResponse",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "skip",
+    "skip",
+    "fail",
+    "skip"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestServerCapabilities",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestSync",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Can_sync_a_joined_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Device_list_tracking",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Device_list_tracking/User_is_correctly_listed_when_they_leave,_even_when_lazy_loading_is_enabled",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Full_state_sync_includes_joined_rooms",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Get_presence_for_newly_joined_members_in_incremental_sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Initial_sync_with_lazy-loading_room_members_-&gt;_private_room_`state_after`_includes_all_members_from_timeline",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Initial_sync_with_lazy-loading_room_members_-&gt;_public_room_`state_after`_includes_all_members_from_timeline",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Newly_joined_room_has_correct_timeline_in_incremental_sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Newly_joined_room_includes_presence_in_incremental_sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "parallel/Newly_joined_room_is_included_in_an_incremental_sync",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/sync_should_succeed_even_if_the_sync_token_points_to_a_redaction_of_an_unknown_event",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestSyncLeaveSection",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Left_rooms_appear_in_the_leave_section_of_full_state_sync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Left_rooms_appear_in_the_leave_section_of_sync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Newly_left_rooms_appear_in_the_leave_section_of_incremental_sync",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestSyncOmitsStateChangeOnFilteredEvents",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestSyncTimelineGap",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "full",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    },
+    {
+     "name": "incremental",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "none",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestTentativeEventualJoiningAfterRejecting",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestThreadedReceipts",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestThreadReceiptsInSyncMSC4102",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass",
+    "none"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestThreadsEndpoint",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestThreadSubscriptions",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Can_create_automatic_subscription_to_a_thread",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Can_subscribe_to_and_unsubscribe_from_a_thread",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Cannot_use_thread_root_as_automatic_subscription_cause_event",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Error_when_using_invalid_automatic_event_ID",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Manual_subscriptions_overwrite_automatic_subscriptions",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Nonexistent_threads_return_404",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Server-side_automatic_subscription_ordering_conflict",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Unsubscribe_succeeds_even_with_no_subscription",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestToDeviceMessagesOverFederation",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "good_connectivity",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "interrupted_connectivity",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none"
+     ]
+    },
+    {
+     "name": "stopped_server",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "none"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestTxnIdempotency",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestTxnIdempotencyScopedToDevice",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestTxnIdWithRefreshToken",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestTxnInEvent",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestTxnScopeOnLocalEcho",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestUnbanViaInvite",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "none",
+    "none"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestUnknownEndpoints",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Client-server_endpoints",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Key_endpoints",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Media_endpoints",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Server-server_endpoints",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Unknown_prefix",
+     "indent": 34,
+     "status": [
+      "none",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestUnrejectRejectedEvents",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestUploadKey",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Can_claim_one_time_key_using_POST",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "name": "Parallel/Can_query_device_keys_using_POST",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Can_query_specific_device_keys_using_POST",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Can_upload_device_keys",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Rejects_invalid_device_keys",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Should_reject_keys_claiming_to_belong_to_a_different_user",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/query_for_user_with_no_keys_returns_empty_key_dict",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestUrlPreview",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestUserAppearsInChangedDeviceListOnJoinOverFederation",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestWithoutOwnedState",
+   "fail": true,
+   "status": [
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_cannot_set_state_with_a_non-member_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_cannot_set_state_with_another_suffixed_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_cannot_set_state_with_another_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_cannot_set_state_with_malformed_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/room_creator_cannot_set_state_with_their_own_suffixed_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/user_can_set_state_with_their_own_user_ID_as_state_key",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestWriteMDirectAccountData",
+   "fail": true,
+   "status": [
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestACLs",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestAddAccountData",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Can_add_global_account_data",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Can_add_room_account_data",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestAvatarUrlUpdate",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestCanRegisterAdmin",
+   "fail": false,
+   "status": [
+    "pass",
+    "skip",
+    "pass",
+    "skip",
+    "skip",
+    "skip"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestChangePassword",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "After_changing_password,_a_different_session_no_longer_works_by_default",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "After_changing_password,_can't_log_in_with_old_password",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "After_changing_password,_can_log_in_with_new_password",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "After_changing_password,_different_sessions_can_optionally_be_kept",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "After_changing_password,_existing_session_still_works",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestContentCSAPIMediaV1",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestContentMediaV1",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestCumulativeJoinLeaveJoinSync",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestDeactivateAccount",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "After_deactivating_account,_can't_log_in_with_password",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Can't_deactivate_account_with_wrong_password",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Can_deactivate_account",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Password_flow_is_available",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestDisplayNameUpdate",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestEvent",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Large_Event",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Large_State_Event",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestFetchEvent",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFetchEventWorldReadable",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFetchHistoricalInvitedEventFromBetweenInvite",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestFetchHistoricalSharedEvent",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestGappedSyncLeaveSection",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestGetRoomMembers",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestInboundFederationKeys",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestInviteFromIgnoredUsersDoesNotAppearInSync",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestKeysQueryWithDeviceIDAsObjectFails",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestKnockRestrictedRoomsLocalJoinNoCreatorsUsesPowerLevelsV11",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestLeakyTyping",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestLeaveEventInviteRejection",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMediaConfig",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMediaWithoutFileNameCSMediaV1",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Can_download_without_a_file_name_locally",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Can_download_without_a_file_name_over_federation",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "parallel/Can_upload_without_a_file_name",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestMSC4291RoomIDAsHashOfCreateEvent",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestMSC4291RoomIDAsHashOfCreateEvent_RoomIDIsOnCreateEvent",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestProfileAvatarURL",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "GET_/profile/:user_id/avatar_url_publicly_accessible",
+     "indent": 82,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "PUT_/profile/:user_id/avatar_url_sets_my_avatar",
+     "indent": 82,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestPublicRooms",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Can_search_public_room_list",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Name/topic_keys_are_correct",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Name/topic_keys_are_correct/Creating_room_with_alias_publicroom_with_unicode_chars_name",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Name/topic_keys_are_correct/Creating_room_with_alias_publicroom_with_unicode_chars_name_topic",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Name/topic_keys_are_correct/Creating_room_with_alias_publicroom_with_unicode_chars_topic",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Name/topic_keys_are_correct/Creating_room_with_alias_publicroomalias_no_name",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Name/topic_keys_are_correct/Creating_room_with_alias_publicroomalias_with_name",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Name/topic_keys_are_correct/Creating_room_with_alias_publicroomalias_with_name_topic",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Name/topic_keys_are_correct/Creating_room_with_alias_publicroomalias_with_topic",
+     "indent": 66,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestPushRuleCacheHealth",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRelations",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRestrictedRoomsSpacesSummaryFederation",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRoomAlias",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Parallel",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/GET_/rooms/:room_id/aliases_lists_aliases",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Only_room_members_can_list_aliases_of_a_room",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/PUT_/directory/room/:room_alias_creates_alias",
+     "indent": 98,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Parallel/Room_aliases_can_contain_Unicode",
+     "indent": 50,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestRoomMessagesLazyLoadingLocalUser",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRoomReadMarkers",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestRoomReceipts",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Receipts_DO_NOT_include_a_`room_id`_field",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestSendMessageWithTxn",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestServerNotices",
+   "fail": false,
+   "status": [
+    "pass",
+    "skip",
+    "pass",
+    "skip",
+    "skip",
+    "skip"
+   ],
+   "subs": [
+    {
+     "name": "/send_server_notice_as_an_admin_is_allowed",
+     "indent": 50,
+     "status": [
+      "pass",
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "/send_server_notice_is_not_allowed_as_normal_user",
+     "indent": 50,
+     "status": [
+      "pass",
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "After_leaving_the_alert_room_and_on_re-invitation,_no_new_room_is_created",
+     "indent": 34,
+     "status": [
+      "pass",
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "Alice_can_join_the_alert_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "Alice_can_leave_the_alert_room,_after_joining_it",
+     "indent": 34,
+     "status": [
+      "pass",
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "Alice_cannot_reject_the_invite",
+     "indent": 34,
+     "status": [
+      "pass",
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "Alice_is_invited_to_the_server_alert_room",
+     "indent": 34,
+     "status": [
+      "pass",
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "name": "Sending_a_notice_with_a_transactionID_is_idempotent",
+     "indent": 34,
+     "status": [
+      "pass",
+      "none",
+      "pass",
+      "none",
+      "none",
+      "none"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestSyncFilter",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Can_create_filter",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Can_download_filter",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestToDeviceMessages",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestTyping",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Typing_can_be_explicitly_stopped",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Typing_events_DO_NOT_include_a_`room_id`_field",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Typing_notification_sent_to_local_room_members",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestUploadKeyIdempotency",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestUploadKeyIdempotencyOverlap",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": []
+  },
+  {
+   "name": "TestVersionStructure",
+   "fail": false,
+   "status": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "subs": [
+    {
+     "name": "Version_responds_200_OK_with_valid_structure",
+     "indent": 34,
+     "status": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.4.5/schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"includes": [
+			"**/*.ts",
+			"**/*.js",
+			"**/*.json",
+			"**/*.jsonc",
+			"!**/node_modules",
+			"!.svelte-kit",
+			"!build",
+			"!upstream",
+			"!performance",
+			"!**/data",
+			"!src/lib/assets",
+			"!package-lock.json"
+		]
+	},
+	"formatter": { "indentStyle": "tab" },
+	"linter": {
+		"rules": {
+			"recommended": true,
+			"suspicious": { "noControlCharactersInRegex": "off" }
+		}
+	}
+}
