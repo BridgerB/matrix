@@ -1,0 +1,3 @@
+[submodule "upstream/strix"]
+	path = upstream/strix
+	url = git@github.com:BridgerB/strix.git
