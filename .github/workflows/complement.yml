@@ -27,7 +27,7 @@ jobs:
           node-version: "24"
 
       - name: Run Complement against strix (sqlite)
-        run: node test/complement/run.ts strix --timeout 60m
+        run: node services/test/complement/run.ts strix --timeout 60m
 
       - name: Upload results
         if: always()
@@ -35,5 +35,5 @@ jobs:
         with:
           name: complement-strix
           path: |
-            test/complement/data/*.json
-            test/complement/data/*.log
+            services/test/complement/data/*.json
+            services/test/complement/data/*.log

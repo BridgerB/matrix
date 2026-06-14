@@ -33,7 +33,7 @@ jobs:
           node-version: "24"
 
       - name: Run benchmark
-        working-directory: benchmark
+        working-directory: services/benchmark
         run: |
           SERVERS="${{ inputs.servers }}"
           if [ "$SERVERS" = "all" ]; then
@@ -46,4 +46,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-results
-          path: benchmark/data/*.json
+          path: services/benchmark/data/*.json

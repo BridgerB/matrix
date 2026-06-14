@@ -1,14 +1,15 @@
 services:
-  postgres:
-    image: postgres:17-alpine
+  mariadb:
+    image: mariadb:11-noble
     environment:
-      POSTGRES_USER: matrix
-      POSTGRES_PASSWORD: matrix
-      POSTGRES_DB: matrix
+      MARIADB_USER: matrix
+      MARIADB_PASSWORD: matrix
+      MARIADB_DATABASE: matrix
+      MARIADB_ROOT_PASSWORD: matrix
     tmpfs:
-      - /var/lib/postgresql/data
+      - /var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U matrix"]
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "matrix", "-pmatrix"]
       interval: 2s
       timeout: 5s
       retries: 10
@@ -20,15 +21,15 @@ services:
 
   homeserver:
     build:
-      context: ../../../upstream/strix
+      context: ../../../../upstream/strix
     ports:
       - "8008:8008"
     environment:
       SERVER_NAME: benchmark.local
-      STORAGE: postgres
-      DATABASE_URL: postgres://matrix:matrix@postgres/matrix
+      STORAGE: mysql
+      DATABASE_URL: mysql://matrix:matrix@mariadb/matrix
     depends_on:
-      postgres:
+      mariadb:
         condition: service_healthy
     deploy:
       resources:

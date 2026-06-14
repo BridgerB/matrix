@@ -4,7 +4,7 @@ import path from "node:path";
 import { runComplement } from "./gotest.ts";
 import { type ComplianceServer, SERVERS } from "./images.ts";
 
-const ROOT = path.resolve(import.meta.dirname, "..", "..");
+const ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
 const DEFAULT_COMPLEMENT_DIR = path.join(ROOT, "upstream", "complement");
 const DEFAULT_OUT_DIR = path.join(import.meta.dirname, "data", "compliance");
 

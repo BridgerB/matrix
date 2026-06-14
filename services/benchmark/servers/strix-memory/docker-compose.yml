@@ -1,7 +1,7 @@
 services:
   homeserver:
     build:
-      context: ../../../upstream/strix
+      context: ../../../../upstream/strix
     ports:
       - "8008:8008"
     environment:

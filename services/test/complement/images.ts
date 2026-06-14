@@ -1,7 +1,7 @@
 import { execSync } from "node:child_process";
 import path from "node:path";
 
-const ROOT = path.resolve(import.meta.dirname, "..", "..");
+const ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
 const UP = path.join(ROOT, "upstream");
 const HERE = import.meta.dirname;
 // strix source: the vendored submodule by default (portable, works on CI);
