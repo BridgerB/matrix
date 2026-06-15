@@ -19,3 +19,6 @@
 [submodule "upstream/synapse"]
 	path = upstream/synapse
 	url = https://github.com/element-hq/synapse.git
+[submodule "upstream/hoot"]
+	path = upstream/hoot
+	url = https://github.com/BridgerB/hoot.git

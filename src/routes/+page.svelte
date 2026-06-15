@@ -19,13 +19,6 @@
 </main>
 
 <style>
-	:global(body) {
-		margin: 0;
-		background: #0a0c10;
-		color: #e8edf5;
-		font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-		-webkit-font-smoothing: antialiased;
-	}
 	main {
 		max-width: 760px;
 		margin: 0 auto;
@@ -38,7 +31,7 @@
 		font-weight: 800;
 	}
 	.sub {
-		color: #8b94a7;
+		color: var(--muted);
 		margin: 0 0 36px;
 	}
 	.cards {
@@ -48,8 +41,8 @@
 	}
 	.card {
 		display: block;
-		background: #12161f;
-		border: 1px solid #222a38;
+		background: var(--surface);
+		border: 1px solid var(--border);
 		border-radius: 14px;
 		padding: 24px;
 		text-decoration: none;
@@ -57,7 +50,7 @@
 		transition: border-color 0.12s, transform 0.12s;
 	}
 	.card:hover {
-		border-color: #3a4660;
+		border-color: var(--border-hover);
 		transform: translateY(-2px);
 	}
 	.tag {
@@ -65,9 +58,9 @@
 		font-size: 11px;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		color: #8b94a7;
-		background: #161b26;
-		border: 1px solid #222a38;
+		color: var(--muted);
+		background: var(--surface-2);
+		border: 1px solid var(--border);
 		border-radius: 999px;
 		padding: 2px 9px;
 	}
@@ -76,7 +69,7 @@
 		margin: 14px 0 6px;
 	}
 	.card p {
-		color: #8b94a7;
+		color: var(--muted);
 		margin: 0;
 		font-size: 14px;
 	}

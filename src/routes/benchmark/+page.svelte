@@ -1,6 +1,37 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import data from "$lib/assets/benchmark.json";
+	import compareData from "$lib/assets/compare-runs.json";
+	import CompareLatency from "$lib/CompareLatency.svelte";
+
+	type Phase = {
+		num_messages: number;
+		concurrency?: number;
+		messages_per_second: number;
+		latency_p50_ms: number;
+		latency_p95_ms: number;
+		latency_p99_ms: number;
+		latency_min_ms: number;
+		latency_max_ms: number;
+		latency_mean_ms: number;
+		lat: number[];
+	};
+
+	// --- local head-to-head: same 10k run, several servers, shared scale ---
+	const compare = compareData as unknown as {
+		snapshot: string;
+		num_messages: number;
+		concurrency: number;
+		note: string;
+		servers: {
+			name: string;
+			lang: string;
+			color: string;
+			sequential: Phase;
+			concurrent: Phase;
+		}[];
+	};
+	const hasCompare = compare.servers.length > 0;
 
 	const lc = data.langColors as Record<string, string>;
 	const sorted = [...data.servers].sort((a, b) => b.conc - a.conc);
@@ -48,6 +79,27 @@
 	<p class="sub">{data.subtitle}</p>
 	<span class="pill">snapshot {data.snapshot}</span>
 
+	{#if hasCompare}
+		<h2>Local head-to-head — per-message latency</h2>
+		<p class="lbl">
+			Same {fmt(compare.num_messages)}-message run, each server in Docker (2 CPU / 4 GB) on
+			localhost — pure server latency, no network. Every message plotted individually on a
+			<strong>log latency axis</strong> so the sub-millisecond gaps stay visible. Lower = faster.
+			Hover for per-message detail. {compare.note}
+		</p>
+		{#each compare.servers as s (s.name)}
+			<span class="pill cmppill" style="border-color:{s.color}66">
+				<span class="dot" style="background:{s.color}"></span>{s.name} · {s.lang}
+			</span>
+		{/each}
+		<CompareLatency servers={compare.servers} phaseKey="sequential" label="Sequential (one at a time)" />
+		<CompareLatency
+			servers={compare.servers}
+			phaseKey="concurrent"
+			label="Concurrent ({compare.concurrency} workers)"
+		/>
+	{/if}
+
 	<h2>Concurrent throughput</h2>
 	<p class="lbl">10 workers hammering one room — messages/second (higher is better).</p>
 	<div class="lb">
@@ -74,16 +126,16 @@
 	<p class="lbl">{SC.label} — the disk-backed Rust server collapses; node stays flat, even fully durable.</p>
 	<div class="chart">
 		<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="throughput vs room depth">
-			{#each yTicks as t}
+			{#each yTicks as t (t)}
 				<line x1={PAD.l} y1={yAt(t)} x2={W - PAD.r} y2={yAt(t)} class="grid" />
 				<text x={PAD.l - 8} y={yAt(t) + 4} class="ytick">{fmt(t)}</text>
 			{/each}
-			{#each SC.counts as c, i}
+			{#each SC.counts as c, i (c)}
 				<text x={xAt(i)} y={H - PAD.b + 20} class="xtick">{fmt(c)}</text>
 			{/each}
-			{#each SC.series as s}
+			{#each SC.series as s (s.name)}
 				<path d={linePath(s.data)} fill="none" stroke={s.color} stroke-width="2.5" />
-				{#each s.data as v, i}
+				{#each s.data as v, i (i)}
 					{#if v != null}
 						<circle cx={xAt(i)} cy={yAt(v)} r="4" fill={s.color} />
 					{/if}
@@ -91,7 +143,7 @@
 			{/each}
 		</svg>
 		<div class="legend">
-			{#each SC.series as s}
+			{#each SC.series as s (s.name)}
 				<span><i style="background:{s.color}"></i>{s.name}</span>
 			{/each}
 		</div>
@@ -123,15 +175,15 @@
 		max-width: 1100px;
 		margin: 0 auto;
 		padding: 34px 20px 80px;
-		color: #e8edf5;
+		color: var(--text);
 	}
 	.back {
-		color: #8b94a7;
+		color: var(--muted);
 		text-decoration: none;
 		font-size: 13px;
 	}
 	.back:hover {
-		color: #e8edf5;
+		color: var(--text);
 	}
 	h1 {
 		font-size: 32px;
@@ -140,29 +192,41 @@
 		font-weight: 800;
 	}
 	.sub {
-		color: #8b94a7;
+		color: var(--muted);
 		margin: 0 0 12px;
 		max-width: 720px;
 	}
 	.pill {
 		display: inline-block;
 		padding: 5px 12px;
-		border: 1px solid #222a38;
+		border: 1px solid var(--border);
 		border-radius: 999px;
-		color: #8b94a7;
+		color: var(--muted);
 		font-size: 12px;
-		background: #0e131c;
+		background: var(--surface-3);
+	}
+	.cmppill {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		margin: 0 8px 10px 0;
+		color: var(--text);
+	}
+	.cmppill .dot {
+		width: 9px;
+		height: 9px;
+		border-radius: 3px;
 	}
 	h2 {
 		font-size: 13px;
 		letter-spacing: 2px;
 		text-transform: uppercase;
-		color: #8b94a7;
+		color: var(--muted);
 		margin: 48px 0 4px;
 		font-weight: 700;
 	}
 	.lbl {
-		color: #8b94a7;
+		color: var(--muted);
 		font-size: 14px;
 		margin: 0 0 20px;
 	}
@@ -185,7 +249,7 @@
 		font-size: 14px;
 	}
 	.nm small {
-		color: #8b94a7;
+		color: var(--muted);
 		font-weight: 500;
 		font-size: 12px;
 	}
@@ -198,8 +262,8 @@
 	.bar {
 		height: 30px;
 		border-radius: 8px;
-		background: #0e131c;
-		border: 1px solid #222a38;
+		background: var(--surface-3);
+		border: 1px solid var(--border);
 		overflow: hidden;
 	}
 	.fill {
@@ -215,13 +279,13 @@
 	}
 	.val small {
 		display: block;
-		color: #8b94a7;
+		color: var(--muted);
 		font-weight: 500;
 		font-size: 11px;
 	}
 	.chart {
-		background: #12161f;
-		border: 1px solid #222a38;
+		background: var(--surface);
+		border: 1px solid var(--border);
 		border-radius: 16px;
 		padding: 14px 16px 10px;
 	}
@@ -230,7 +294,7 @@
 		stroke-width: 1;
 	}
 	.ytick {
-		fill: #8b94a7;
+		fill: var(--muted);
 		font-size: 11px;
 		text-anchor: end;
 	}
@@ -244,7 +308,7 @@
 		gap: 18px;
 		flex-wrap: wrap;
 		margin-top: 8px;
-		color: #cfd6e4;
+		color: var(--text-dim);
 		font-size: 12.5px;
 	}
 	.legend span {
@@ -263,8 +327,8 @@
 		gap: 14px;
 	}
 	.card {
-		background: linear-gradient(180deg, #12161f, #161b26);
-		border: 1px solid #222a38;
+		background: linear-gradient(180deg, var(--surface), var(--surface-2));
+		border: 1px solid var(--border);
 		border-radius: 16px;
 		padding: 18px;
 		transition: transform 0.18s, border-color 0.18s;
@@ -287,15 +351,15 @@
 		font-size: 11px;
 		padding: 3px 9px;
 		border-radius: 999px;
-		border: 1px solid #222a38;
-		color: #8b94a7;
+		border: 1px solid var(--border);
+		color: var(--muted);
 	}
 	.stat {
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
 		padding: 5px 0;
-		border-top: 1px solid #222a38;
+		border-top: 1px solid var(--border);
 	}
 	.stat b {
 		font-size: 18px;
@@ -303,18 +367,18 @@
 	}
 	.stat em {
 		font-size: 12px;
-		color: #8b94a7;
+		color: var(--muted);
 		font-style: normal;
 	}
 	.stat span {
-		color: #8b94a7;
+		color: var(--muted);
 		font-size: 12.5px;
 	}
 	.foot {
-		color: #8b94a7;
+		color: var(--muted);
 		font-size: 12.5px;
 		margin-top: 40px;
-		border-top: 1px solid #222a38;
+		border-top: 1px solid var(--border);
 		padding-top: 16px;
 	}
 </style>

@@ -91,15 +91,15 @@
 		max-width: 1180px;
 		margin: 0 auto;
 		padding: 34px 20px 80px;
-		color: #e8edf5;
+		color: var(--text);
 	}
 	.back {
-		color: #8b94a7;
+		color: var(--muted);
 		text-decoration: none;
 		font-size: 13px;
 	}
 	.back:hover {
-		color: #e8edf5;
+		color: var(--text);
 	}
 	h1 {
 		font-size: 30px;
@@ -108,7 +108,7 @@
 		font-weight: 800;
 	}
 	.sub {
-		color: #8b94a7;
+		color: var(--muted);
 		margin: 0 0 18px;
 	}
 	.ctrls {
@@ -117,7 +117,7 @@
 		align-items: center;
 		margin: 0 0 14px;
 		flex-wrap: wrap;
-		color: #8b94a7;
+		color: var(--muted);
 		font-size: 13px;
 	}
 	.ctrls label {
@@ -125,16 +125,16 @@
 		user-select: none;
 	}
 	.btn {
-		background: #161b26;
-		border: 1px solid #222a38;
-		color: #e8edf5;
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		color: var(--text);
 		border-radius: 8px;
 		padding: 6px 12px;
 		cursor: pointer;
 		font-size: 13px;
 	}
 	.btn:hover {
-		border-color: #3a4660;
+		border-color: var(--border-hover);
 	}
 	.legend {
 		display: flex;
@@ -143,7 +143,7 @@
 		margin-left: auto;
 	}
 	.legend span {
-		color: #8b94a7;
+		color: var(--muted);
 		font-size: 12px;
 	}
 	table {
@@ -156,7 +156,7 @@
 		top: 0;
 		background: #0d1119;
 		z-index: 2;
-		border-bottom: 1px solid #222a38;
+		border-bottom: 1px solid var(--border);
 		padding: 10px 8px;
 		font-size: 13px;
 	}
@@ -166,7 +166,7 @@
 	}
 	th.srvh small {
 		display: block;
-		color: #8b94a7;
+		color: var(--muted);
 		font-weight: 500;
 		font-size: 11px;
 		margin-top: 2px;
@@ -205,18 +205,18 @@
 		font-weight: 600;
 	}
 	.ct {
-		color: #8b94a7;
+		color: var(--muted);
 		font-size: 11px;
 		margin-left: 8px;
-		background: #161b26;
-		border: 1px solid #222a38;
+		background: var(--surface-2);
+		border: 1px solid var(--border);
 		border-radius: 999px;
 		padding: 1px 7px;
 	}
 	.tog {
 		display: inline-block;
 		width: 14px;
-		color: #8b94a7;
+		color: var(--muted);
 		transition: transform 0.12s;
 	}
 	tr.grp.open .tog {
@@ -230,7 +230,7 @@
 		font-size: 13px;
 	}
 	.twig {
-		color: #3a4660;
+		color: var(--border-hover);
 		margin-right: 7px;
 	}
 	.i {

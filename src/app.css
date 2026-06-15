@@ -1,0 +1,69 @@
+/* Global theme — loaded once via the root layout, so it is present at SSR on
+   every route. This is what keeps the dark theme from dropping on refresh:
+   the body background lives here, not in a per-route component's scoped CSS. */
+
+:root {
+	/* surfaces */
+	--bg: #0a0c10;
+	--surface: #12161f;
+	--surface-2: #161b26;
+	--surface-3: #0e131c;
+	/* lines */
+	--border: #222a38;
+	--border-hover: #3a4660;
+	/* text */
+	--text: #e8edf5;
+	--text-dim: #cfd6e4;
+	--muted: #8b94a7;
+	/* accents */
+	--accent: #3aa0ff;
+	--good: #37d8a4;
+	--warn: #ffd14d;
+	--bad: #ff5b6e;
+
+	/* native dark form controls, scrollbars, etc. */
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+a {
+	color: inherit;
+}
+
+::selection {
+	background: rgba(58, 160, 255, 0.3);
+}
+
+/* dark scrollbars (Firefox + WebKit) */
+* {
+	scrollbar-color: #2a3346 transparent;
+}
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-thumb {
+	background: #2a3346;
+	border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
